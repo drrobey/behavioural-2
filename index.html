@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Behavioral Sciences MCQ Final Exam Portal - 2nd Half</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b111e;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="border-b border-gray-800 bg-gray-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20">
+                    <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        Behavioral Sciences <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-full font-mono">CH 12-20</span>
+                    </h1>
+                    <p class="text-xs text-gray-400">Interactive Second-Half Study Companion</p>
+                </div>
+            </div>
+
+            <!-- Global Stats -->
+            <div class="flex items-center gap-6 text-sm bg-gray-900/60 px-4 py-2 rounded-xl border border-gray-800">
+                <div class="text-center">
+                    <span class="block text-xs text-gray-400 font-medium">Study Mode</span>
+                    <button id="modeToggle" onclick="toggleStudyMode()" class="mt-0.5 text-xs font-semibold px-2.5 py-1 bg-emerald-500 text-gray-950 rounded-md transition-all">
+                        Active Recall Off
+                    </button>
+                </div>
+                <div class="h-8 w-[1px] bg-gray-800"></div>
+                <div class="text-center">
+                    <span class="block text-xs text-gray-400">Score</span>
+                    <span id="globalScore" class="font-bold text-emerald-400">0%</span>
+                </div>
+                <div class="h-8 w-[1px] bg-gray-800"></div>
+                <div class="text-center">
+                    <span class="block text-xs text-gray-400">Bookmarked</span>
+                    <span id="bookmarkCount" class="font-bold text-amber-400">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="lg:w-80 w-full shrink-0 flex flex-col gap-4">
+            <!-- Search & Filters -->
+            <div class="bg-gray-950 p-4 rounded-2xl border border-gray-800 shadow-xl flex flex-col gap-3">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Filters & Tools
+                </h3>
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3 top-2.5 w-4 h-4 text-gray-500"></i>
+                    <input type="text" id="searchInput" placeholder="Search questions..." oninput="handleSearch()"
+                        class="w-full pl-9 pr-4 py-2 bg-gray-900 border border-gray-800 rounded-xl text-sm focus:outline-none focus:border-emerald-500 text-gray-200 placeholder-gray-500">
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button onclick="filterType('all')" id="btnFilterAll" class="py-2 px-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold text-center transition-all">
+                        All MCQs
+                    </button>
+                    <button onclick="filterType('bookmarked')" id="btnFilterBookmarked" class="py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-850 text-gray-400 font-medium border border-gray-800 text-center transition-all flex items-center justify-center gap-1.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-none"></i> Saved
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chapter Navigation List -->
+            <nav class="bg-gray-950 p-4 rounded-2xl border border-gray-800 shadow-xl flex flex-col gap-1.5 max-h-[60vh] lg:max-h-none overflow-y-auto">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2 flex items-center gap-2">
+                    <i data-lucide="folder-open" class="w-3.5 h-3.5"></i> Chapter Directory
+                </h3>
+                <div id="chapterList" class="flex flex-col gap-1">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="flex-1 flex flex-col gap-6">
+            <!-- Chapter Progress Header -->
+            <section id="chapterHeaderCard" class="bg-gradient-to-r from-gray-950 to-gray-900 border border-gray-800 p-6 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-xl">
+                <div>
+                    <span id="chapLabel" class="text-xs font-mono font-bold tracking-widest text-emerald-400 uppercase">Chapter 12</span>
+                    <h2 id="chapTitle" class="text-2xl font-extrabold text-white mt-1">Psychology of Sleep</h2>
+                    <p id="chapDesc" class="text-sm text-gray-400 mt-1">Study of sleep architecture, disorders, EEG waveforms, and circadian cycles.</p>
+                </div>
+                <div class="w-full md:w-auto flex flex-col items-end gap-1 shrink-0">
+                    <div class="text-xs font-medium text-gray-400">Chapter Progress</div>
+                    <div class="flex items-center gap-3 w-full md:w-48">
+                        <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                            <div id="chapterProgressBar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <span id="chapterProgressText" class="text-xs font-mono font-bold text-emerald-400">0/0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questions Container -->
+            <section id="questionsContainer" class="flex flex-col gap-6">
+                <!-- MCQ cards injected here by JavaScript -->
+            </section>
+        </main>
+
+    </div>
+
+    <!-- Sticky Bottom Bar -->
+    <footer class="bg-gray-950 border-t border-gray-800 py-6 mt-12 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>Second-Half MCQ Study Portal. Derived directly from uploaded text banks.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-emerald-400 transition-colors">Study Guide</a>
+                <span class="text-gray-800">|</span>
+                <a href="#" class="hover:text-emerald-400 transition-colors">Active Recall Engine</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Comprehensive Database Script -->
+    <script>
+        const mcqData = [
+            // CHAPTER 12: SLEEP
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                chapterDesc: "Sleep architecture, disorders, sleep deprivation, and EEG indicators.",
+                id: "c12_q1",
+                question: "What did Freud regard as the primary function of dreams?",
+                options: [
+                    { key: "a", text: "Enhanced cognition" },
+                    { key: "b", text: "Wish fulfillment" },
+                    { key: "c", text: "Memory suppression" },
+                    { key: "d", text: "Enhanced self-esteem" }
+                ],
+                correct: "b",
+                explanation: "In Freudian psychoanalytic theory, dreams are viewed as a safe outlet for the unconscious mind. Their primary purpose is wish fulfillment—allowing taboo, repressed, or hidden desires to play out in a disguised symbolic format.",
+                highYield: "Dreams = Wish fulfillment (Freud)."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q2",
+                question: "Which of the following is NOT a sleep disorder?",
+                options: [
+                    { key: "a", text: "Narcolepsy" },
+                    { key: "b", text: "Somnambulism" },
+                    { key: "c", text: "Sleep apnea" },
+                    { key: "d", text: "Epilepsy" }
+                ],
+                correct: "d",
+                explanation: "Narcolepsy, Somnambulism (sleepwalking), and Sleep apnea are primary sleep disorders. Epilepsy is a chronic neurological seizure disorder that can manifest while awake or asleep, not a primary sleep architecture pathology.",
+                highYield: "Epilepsy = Neurological seizure disorder, not a sleep disorder."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q3",
+                question: "An individual is displaying rapid eye movement, suppressed muscle tone, and is difficult to wake up. When s/he does awake, s/he reports dreaming. The cycle of sleep s/he was experiencing is:",
+                options: [
+                    { key: "a", text: "Stage 1 NREM" },
+                    { key: "b", text: "Stage 2 NREM" },
+                    { key: "c", text: "Stage 4 NREM" },
+                    { key: "d", text: "REM sleep" }
+                ],
+                correct: "d",
+                explanation: "This is the classic textbook description of REM (Rapid Eye Movement) Sleep. Its cardinal physiological markers are rapid eye movements, profound suppressed muscle tone (atonia), active brain waves, and vivid dreaming.",
+                highYield: "REM Sleep = Suppressed muscle tone + dreaming."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q4",
+                question: "What seems to be the purpose of atonia during REM sleep?",
+                options: [
+                    { key: "a", text: "It conserves muscle glycogen stores" },
+                    { key: "b", text: "It prevents cardiovascular system overload" },
+                    { key: "c", text: "It facilitates slow-wave growth hormone release" },
+                    { key: "d", text: "It prevents the person or animal from acting out their dreams" }
+                ],
+                correct: "d",
+                explanation: "REM Atonia is a temporary motor paralysis. Its primary biological purpose is safety—it shuts off motor somatic commands to voluntary muscles so that you are physically prevented from acting out your dreams and injuring yourself.",
+                highYield: "Atonia = Prevents acting out dreams."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q5",
+                question: "An individual who has difficulty falling asleep and then staying asleep (wakes up at least once during the night) may be suffering from:",
+                options: [
+                    { key: "a", text: "Narcolepsy" },
+                    { key: "b", text: "Sleep apnea" },
+                    { key: "c", text: "Somnambulism" },
+                    { key: "d", text: "Insomnia" }
+                ],
+                correct: "d",
+                explanation: "By clinical definition, Insomnia is a disorder marked by constant dissatisfaction with sleep quality or duration, characterized specifically by difficulty initiating sleep, difficulty maintaining sleep, or waking up frequently.",
+                highYield: "Difficulty initiating/maintaining sleep = Insomnia."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q6",
+                question: "A patient has stereotyped repetitive movements of head and neck, body-rocking and head rolling immediately prior to onset of sleep.",
+                options: [
+                    { key: "a", text: "Narcolepsy" },
+                    { key: "b", text: "Night terrors" },
+                    { key: "c", text: "Rhythmic movement disorder" },
+                    { key: "d", text: "Delayed sleep phase syndrome" }
+                ],
+                correct: "c",
+                explanation: "Sleep-Related Rhythmic Movement Disorder (RMD) involves repetitive, stereotypic, and rhythmic motor behaviors (like head rolling, head banging, or body rocking) that typically occur right before sleep onset. It is most frequently diagnosed in infants and toddlers.",
+                highYield: "Prior to sleep onset + body rocking/rolling = Rhythmic Movement Disorder."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q7",
+                question: "A person goes to bed about 2 hours later than usual. He gets up late in the morning and has difficulty in going to office on time. His total sleep time and architecture are normal.",
+                options: [
+                    { key: "a", text: "Advanced sleep phase syndrome" },
+                    { key: "b", text: "Delayed sleep phase syndrome" },
+                    { key: "c", text: "Insomnia" },
+                    { key: "d", text: "Circadian rhythm mismatch" }
+                ],
+                correct: "b",
+                explanation: "In Delayed Sleep Phase Syndrome (DSPS), the individual's internal circadian clock is delayed relative to societal norms. They cannot fall asleep at standard bedtimes, but if allowed to sleep on their delayed clock, their total sleep time and architecture remain completely normal.",
+                highYield: "Shifted 2 hours later + normal sleep quality = Delayed Sleep Phase Syndrome."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q8",
+                question: "A 25-year-old air hostess has problems with her job due to daytime sleepiness. She has difficulty with sleeping at night, but reports no other symptoms.",
+                options: [
+                    { key: "a", text: "Narcolepsy" },
+                    { key: "b", text: "Circadian rhythm disturbance" },
+                    { key: "c", text: "Sleep apnea" },
+                    { key: "d", text: "Primary insomnia" }
+                ],
+                correct: "b",
+                explanation: "Flight crews and shift workers frequently shift sleep schedules and cross time zones. This causes a mismatch between their internal biological clock and external environmental cues, leading to a circadian rhythm disturbance marked by daytime exhaustion and nighttime insomnia.",
+                highYield: "Air hostess / shift worker sleep problems = Circadian rhythm disturbance."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q9",
+                question: "A 40-year-old man has trouble with excessive daytime sleepiness. His wife has complained that she has to sleep in another room due to his loud snoring at night. She has also heard him gasp for breath on a few occasions.",
+                options: [
+                    { key: "a", text: "Insomnia" },
+                    { key: "b", text: "Rhythmic movement disorder" },
+                    { key: "c", text: "Obstructive sleep apnoea" },
+                    { key: "d", text: "Narcolepsy with cataplexy" }
+                ],
+                correct: "c",
+                explanation: "The classic diagnostic triad of excessive daytime sleepiness, loud snoring, and witnessed gasping or breathing pauses indicates Obstructive Sleep Apnea (OSA). The physical collapse of the upper airway during sleep causes localized hypoxia that forces transient micro-arousals.",
+                highYield: "Loud snoring + breathing pauses + daytime drowsiness = OSA."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q10",
+                question: "A typical night's sleep comprises of ultradian cycles each lasting approximately:",
+                options: [
+                    { key: "a", text: "30 minutes" },
+                    { key: "b", text: "60 minutes" },
+                    { key: "c", text: "90 minutes" },
+                    { key: "d", text: "120 minutes" }
+                ],
+                correct: "c",
+                explanation: "Human sleep architecture does not remain flat; it cycles continuously through NREM and REM stages. This cyclical biological pattern is called an ultradian rhythm, and one complete loop takes roughly 90 minutes in a normal adult.",
+                highYield: "Ultradian sleep cycle duration = 90 minutes."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q11",
+                question: "A 32-year-old woman complains of excessive daytime sleepiness, feeling of unlocking of her knees, which is brought about by laughter.",
+                options: [
+                    { key: "a", text: "Narcolepsy with cataplexy" },
+                    { key: "b", text: "Obstructive sleep apnea" },
+                    { key: "c", text: "Rhythmic movement disorder" },
+                    { key: "d", text: "Delayed sleep phase syndrome" }
+                ],
+                correct: "a",
+                explanation: "The sudden loss of voluntary muscle tone triggered by strong emotions (like knees unlocking during laughter, surprise, or anger) is called cataplexy. Cataplexy combined with profound daytime drowsiness is pathognomonic for Narcolepsy with cataplexy.",
+                highYield: "Emotion-triggered muscle weakness (knee unlocking) = Cataplexy/Narcolepsy."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q12",
+                question: "The following is seen in REM sleep:",
+                options: [
+                    { key: "a", text: "Muscle hyperactivity" },
+                    { key: "b", text: "Delta wave dominance" },
+                    { key: "c", text: "Penile erection" },
+                    { key: "d", text: "Sleep spindles" }
+                ],
+                correct: "c",
+                explanation: "REM sleep involves high autonomic arousal. Despite skeletal muscle paralysis (atonia), physiological changes include fluctuations in heart rate, rapid eye movements, and penile erection (nocturnal penile tumescence).",
+                highYield: "REM physiological markers = Eye darting + Autonomic arousal + Penile erection."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q13",
+                question: "Which of the following is not true about night terrors?",
+                options: [
+                    { key: "a", text: "Commonly seen in children" },
+                    { key: "b", text: "Usually occur in the last third of sleep" },
+                    { key: "c", text: "Accompanied by screaming and autonomic arousal" },
+                    { key: "d", text: "There is complete amnesia of the event the next morning" }
+                ],
+                correct: "b",
+                explanation: "Night terrors occur during deep slow-wave sleep (Stage 3 or 4 NREM), which takes place during the first third of the night. Nightmares, by contrast, occur during REM sleep in the last third of the night, making statement 'b' completely false.",
+                highYield: "Night terrors = First third of the night. Nightmares = Last third."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q14",
+                question: "The following is not seen in narcolepsy:",
+                options: [
+                    { key: "a", text: "Sleep attacks" },
+                    { key: "b", text: "Auditory hallucinations" },
+                    { key: "c", text: "Hypnagogic hallucinations" },
+                    { key: "d", text: "Sleep paralysis" },
+                    { key: "e", text: "Cataplexy" }
+                ],
+                correct: "b",
+                explanation: "Narcolepsy features a classic symptom set. It includes sleep attacks, sleep paralysis, and cataplexy, and visual/sensory hypnagogic/hypnopompic hallucinations. Auditory hallucinations are typically a symptom of psychiatric disorders (like Schizophrenia) rather than narcolepsy.",
+                highYield: "Narcolepsy = Visual/Sensory hallucinations. Auditory is the exception."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q15",
+                question: "What is polysomnography?",
+                options: [
+                    { key: "a", text: "The technique of recording activity during sleep" },
+                    { key: "b", text: "A pharmacological treatment for insomnia" },
+                    { key: "c", text: "A therapy for nightmare suppression" },
+                    { key: "d", text: "A measure of daytime alertness" }
+                ],
+                correct: "a",
+                explanation: "Polysomnography (PSG) is the diagnostic gold-standard sleep study. It is an all-night test that concurrently records multiple physiological parameters, including brain waves (EEG), eye movements (EOG), muscle activity (EMG), and heart rhythm (ECG) to analyze sleep stages.",
+                highYield: "Polysomnography = Overnight physiological sleep recording."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q16",
+                question: "How many stages comprise Non-REM sleep?",
+                options: [
+                    { key: "a", text: "1" },
+                    { key: "b", text: "2" },
+                    { key: "c", text: "3" },
+                    { key: "d", text: "5" },
+                    { key: "e", text: "4" }
+                ],
+                correct: "e",
+                explanation: "Non-REM sleep is traditionally divided into exactly 4 distinct stages. It starts at light transitions (Stage 1 and 2) and moves into deep, slow-wave slow delta sleep (Stage 3 and 4).",
+                highYield: "NREM stages = 4."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q17",
+                question: "Wish fulfillment is an aspect of which theory of dreaming?",
+                options: [
+                    { key: "a", text: "Cognitive theory" },
+                    { key: "b", text: "Activation-synthesis theory" },
+                    { key: "c", text: "Neurobiological theory" },
+                    { key: "d", text: "Freudian" }
+                ],
+                correct: "d",
+                explanation: "Sigmund Freud authored 'The Interpretation of Dreams', establishing the theory that dreams act as a psychological mechanism for unconscious wish fulfillment, expressing unfulfilled instinctual desires safely.",
+                highYield: "Wish fulfillment = Freudian dream theory."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q18",
+                question: "Which of the following accurately describes people who have sleep apnea?",
+                options: [
+                    { key: "a", text: "They act out violent dreams in their sleep" },
+                    { key: "b", text: "They stop breathing periodically during the night" },
+                    { key: "c", text: "They fall asleep suddenly during the day" },
+                    { key: "d", text: "They experience sudden, terrifying nightmares" }
+                ],
+                correct: "b",
+                explanation: "By clinical definition, sleep apnea is characterized by recurrent, transient pauses in respiration during the night. These breathing cessations are caused by an obstructed airway or a temporary lack of central respiratory drive.",
+                highYield: "Sleep apnea = Pauses in breathing."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q19",
+                question: "What type of brain waves predominates in stage 4 sleep?",
+                options: [
+                    { key: "a", text: "Delta waves" },
+                    { key: "b", text: "Beta waves" },
+                    { key: "c", text: "Alpha waves" },
+                    { key: "d", text: "Theta waves" }
+                ],
+                correct: "a",
+                explanation: "Stage 4 NREM is the deepest slow-wave sleep. Its defining EEG feature is the absolute predominance of high-amplitude, slow-frequency Delta waves (0.5 to 4 Hz).",
+                highYield: "Stage 4 NREM waves = Delta."
+            },
+            {
+                chapter: 12,
+                chapterTitle: "Psychology of Sleep",
+                id: "c12_q20",
+                question: "________ waves are to wakefulness as ________ waves are to deep sleep.",
+                options: [
+                    { key: "a", text: "Alpha, beta" },
+                    { key: "b", text: "Beta, delta" },
+                    { key: "c", text: "Theta, alpha" },
+                    { key: "d", text: "Delta, beta" }
+                ],
+                correct: "b",
+                explanation: "This is a classic comparative relationship question. Active alert wakefulness is dominated by fast, low-voltage Beta waves, whereas deep slow-wave sleep (Stage 3 and 4 NREM) is dominated by slow, high-voltage Delta waves.",
+                highYield: "Wakefulness = Beta. Deep Sleep = Delta."
+            },
+
+            // CHAPTER 14: MOTIVATION
+            {
+                chapter: 14,
+                chapterTitle: "Psychology of Motivation",
+                chapterDesc: "Inherited vs secondary motives, Maslow's hierarchy, dopamine reward mechanics.",
+                id: "c14_q1",
+                question: "Food, Air and drink are kinds of:-",
+                options: [
+                    { key: "a", text: "Inherited physiological motives" },
+                    { key: "b", text: "Secondary learned motives" },
+                    { key: "c", text: "Social affiliation drives" },
+                    { key: "d", text: "Ego-defense functions" }
+                ],
+                correct: "a",
+                explanation: "Food, air, and water are unlearned, basic biological drives required for physiological survival. Because they are genetically hardwired into humans from birth, they are classified as inherited physiological motives.",
+                highYield: "Biological requirements = Inherited physiological motives."
+            },
+            {
+                chapter: 14,
+                chapterTitle: "Psychology of Motivation",
+                id: "c14_q2",
+                question: "The main neurotransmitter responsible about motivation is:-",
+                options: [
+                    { key: "a", text: "Serotonin" },
+                    { key: "b", text: "Dopamine" },
+                    { key: "c", text: "Acetylcholine" },
+                    { key: "d", text: "GABA" }
+                ],
+                correct: "b",
+                explanation: "Dopamine is the primary neurotransmitter running the brain's mesolimbic reward pathway. It is responsible for anticipation, incentive salience, drive, and goal-directed motivation.",
+                highYield: "Motivation transmitter = Dopamine."
+            },
+            {
+                chapter: 14,
+                chapterTitle: "Psychology of Motivation",
+                id: "c14_q3",
+                question: "According to Freud one of the following is correct:-",
+                options: [
+                    { key: "a", text: "Suicide is due to outward direction of eros" },
+                    { key: "b", text: "Aggression is a manifestation of the reality principle" },
+                    { key: "c", text: "Thanatos is the primary drive for self-actualization" },
+                    { key: "d", text: "Eros drives the body towards non-existence" },
+                    { key: "e", text: "Suicide is due to inward direction of thanatos" }
+                ],
+                correct: "e",
+                explanation: "Freud postulated two primary instinctual drives: Eros (life instinct) and Thanatos (death instinct). He argued that aggression is an outward expression of Thanatos, and if Thanatos is turned entirely inward toward the self, it results in self-destruction or suicide.",
+                highYield: "Freud suicide = Inward direction of Thanatos (death drive)."
+            },
+            {
+                chapter: 14,
+                chapterTitle: "Psychology of Motivation",
+                id: "c14_q4",
+                question: "According to Abraham Maslow:-",
+                options: [
+                    { key: "a", text: "Self-actualization is easily reached by everyone" },
+                    { key: "b", text: "Physiological needs are the highest level of hierarchy" },
+                    { key: "c", text: "Safety needs only develop in adulthood" },
+                    { key: "d", text: "Feeling safe and secure is one of the lower levels of hierarchy" }
+                ],
+                correct: "d",
+                explanation: "In Maslow's Hierarchy, you must satisfy basic lower level needs before you can focus on self-actualization. Safety and security sit right above physiological needs near the base, making it one of the foundational lower levels.",
+                highYield: "Safety and security = Lower level of hierarchy."
+            },
+            {
+                chapter: 14,
+                chapterTitle: "Psychology of Motivation",
+                id: "c14_q5",
+                question: "Self-actualization is:-",
+                options: [
+                    { key: "a", text: "A concept introduced by Sigmund Freud" },
+                    { key: "b", text: "An inherited physiological reflex" },
+                    { key: "c", text: "A secondary drive for material success" },
+                    { key: "d", text: "A baseline physiological necessity" },
+                    { key: "e", text: "A concept introduced by Abraham Maslow" }
+                ],
+                correct: "e",
+                explanation: "While later humanistic theorists expanded on it, Self-actualization (the drive to achieve one's absolute full human potential and unique capacities) was famously introduced as the pinnacle of the hierarchy of needs by Abraham Maslow.",
+                highYield: "Self-actualization = Abraham Maslow."
+            },
+
+            // CHAPTER 15: EMOTION
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                chapterDesc: "Theories of emotion (James-Lange, Cannon-Bard, Schachter-Singer), hemispheric lateralization, Paul Ekman's facial states.",
+                id: "c15_q1",
+                question: "Which of the following is classed as a basic emotion?",
+                options: [
+                    { key: "a", text: "Jealousy" },
+                    { key: "b", text: "Shame" },
+                    { key: "c", text: "Guilt" },
+                    { key: "d", text: "Disgust" }
+                ],
+                correct: "d",
+                explanation: "Paul Ekman identified 6 universal basic emotions that have distinct, cross-cultural facial expressions: Happiness, Sadness, Fear, Anger, Surprise, and Disgust. Complex, self-conscious social emotions like guilt, shame, and jealousy are learned later in life and are not considered basic.",
+                highYield: "Basic emotion (Paul Ekman) = Disgust."
+            },
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                id: "c15_q2",
+                question: "According to the Cannon-Bard theory of emotion:",
+                options: [
+                    { key: "a", text: "Emotional experience and physiological arousal occur at the same time" },
+                    { key: "b", text: "Physiological arousal precedes emotional experience" },
+                    { key: "c", text: "Cognitive labeling of arousal determines emotion" },
+                    { key: "d", text: "Subjective emotional feelings are independent of the thalamus" }
+                ],
+                correct: "a",
+                explanation: "The Cannon-Bard theory states that a stimulus triggers the thalamus, which simultaneously sends separate signals to the cortex (producing the psychological feeling) and the autonomic nervous system (producing physical arousal). They occur completely in parallel (at the same time).",
+                highYield: "Cannon-Bard = Emotion + Arousal occur at the same time."
+            },
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                id: "c15_q3",
+                question: "According to the James-Lange theory of emotion:",
+                options: [
+                    { key: "a", text: "Emotional experience and physiological arousal occur at the same time" },
+                    { key: "b", text: "Cognitive appraisal determines emotional labeling" },
+                    { key: "c", text: "Physiological arousal precedes emotional experience" },
+                    { key: "d", text: "None of the above" }
+                ],
+                correct: "c",
+                explanation: "The James-Lange theory states that our emotional feelings are just responses to bodily changes. You see a bear, your heart races, and because your heart is racing, you realize you feel afraid. Thus, physical arousal must come first (precedes).",
+                highYield: "James-Lange = Arousal precedes subjective feeling."
+            },
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                id: "c15_q4",
+                question: "According to the two-factor theory of emotion, emotion equals:",
+                options: [
+                    { key: "a", text: "arousal plus cognition" },
+                    { key: "b", text: "arousal plus behavior" },
+                    { key: "c", text: "feeling plus expression" },
+                    { key: "d", text: "stimulus plus reflex" }
+                ],
+                correct: "a",
+                explanation: "Schachter-Singer's Two-Factor Theory posits that emotion requires two components: state of general physical arousal, plus a cognitive label used to interpret that arousal based on environmental context.",
+                highYield: "Two-Factor Theory = Arousal + Cognition."
+            },
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                id: "c15_q5",
+                question: "During emotional states, epinephrine and norepinephrine are released because of activation of which of the following?",
+                options: [
+                    { key: "a", text: "Sympathetic nervous system" },
+                    { key: "b", text: "Parasympathetic nervous system" },
+                    { key: "c", text: "Somatic nervous system" },
+                    { key: "d", text: "Central motor pathway" }
+                ],
+                correct: "a",
+                explanation: "Intense emotional states (like panic or anger) trigger the Sympathetic Nervous System (SNS). The SNS commands the adrenal medulla to release epinephrine and norepinephrine into the bloodstream, initiating the systemic fight-or-flight response.",
+                highYield: "Adrenaline release in emotion = Sympathetic activation."
+            },
+            {
+                chapter: 15,
+                chapterTitle: "Psychology of Emotions",
+                id: "c15_q6",
+                question: "Damage to the ________ hemisphere could cause an inability to recognize and interpret emotions.",
+                options: [
+                    { key: "a", text: "Left" },
+                    { key: "b", text: "Right" },
+                    { key: "c", text: "Anterior" },
+                    { key: "d", text: "Posterior" }
+                ],
+                correct: "b",
+                explanation: "While the left hemisphere primarily manages logical linguistic syntax, the Right Hemisphere specializes in spatial orientation, understanding metaphors, reading facial expressions, and interpreting/expressing emotional affect and vocal prosody.",
+                highYield: "Emotion interpretation/facial decoding = Right hemisphere."
+            },
+
+            // CHAPTER 16: STRESS
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                chapterDesc: "General Adaptation Syndrome, endocrine stress pathways (adrenal medulla vs cortex), personality coping profiles.",
+                id: "c16_q1",
+                question: "Extreme fatigue, exhaustion and burnout are all signs of:",
+                options: [
+                    { key: "a", text: "Short term stress" },
+                    { key: "b", text: "Long term stress" },
+                    { key: "c", text: "Normal biological adaptation" },
+                    { key: "d", text: "None of the above" }
+                ],
+                correct: "b",
+                explanation: "While short-term stress causes brief, immediate physical arousal, long-term (chronic) stress exhausts the body's resources over months or years, leading to clinical burnout, metabolic collapse, and extreme fatigue.",
+                highYield: "Fatigue/burnout = Long term stress."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q2",
+                question: "The type of stress when the body reacts to meet the demands of a physically or emotionally threatening situation is known as:",
+                options: [
+                    { key: "a", text: "survival stress" },
+                    { key: "b", text: "cognitive stress" },
+                    { key: "c", text: "distraction stress" },
+                    { key: "d", text: "occupational stress" }
+                ],
+                correct: "a",
+                explanation: "Survival stress (often called the immediate fight-or-flight crisis response) is triggered when a person experiences a physical or emotional threat, forcing the body to allocate resources to ensure survival.",
+                highYield: "Reaction to physical/emotional threat = Survival stress."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q3",
+                question: "Which of the following statements is false in relation to stress?",
+                options: [
+                    { key: "a", text: "Short-term stress is normal and can be positive" },
+                    { key: "b", text: "Chronic stress can suppress immune function" },
+                    { key: "c", text: "Tension uses up energy, but the energy is largely productive." },
+                    { key: "d", text: "Stress affects both physical and mental performance" }
+                ],
+                correct: "c",
+                explanation: "Chronic muscle tension consumes vast stores of metabolic and physiological energy, but this energy is highly unproductive and wasteful, leading to fatigue and somatic tension headaches rather than useful work.",
+                highYield: "False statement: Tension energy is productive (it is highly wasteful/unproductive)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q4",
+                question: "Which of the following effects on the body are associated with the alarm stage of stress as defined by Dr. Selye?",
+                options: [
+                    { key: "a", text: "Increased heart and ventilation rate" },
+                    { key: "b", text: "Decreased core temperature and immune reactivation" },
+                    { key: "c", text: "Increased digestive activity and insulin spike" },
+                    { key: "d", text: "Muscular relaxation and parasympathetic tone" }
+                ],
+                correct: "a",
+                explanation: "Hans Selye's General Adaptation Syndrome (GAS) has 3 stages: Alarm, Resistance, and Exhaustion. The Alarm stage is your body's immediate systemic shock response, which instantly increases sympathetic activity, raising your heart rate and ventilation rate.",
+                highYield: "Alarm stage = Immediate sympathetic surge (heart rate and ventilation rate rise)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q5",
+                question: "Which of the following is a symptom of long term stress?",
+                options: [
+                    { key: "a", text: "Dry mouth" },
+                    { key: "b", text: "Headaches" },
+                    { key: "c", text: "Nausea" },
+                    { key: "d", text: "Sweating" }
+                ],
+                correct: "b",
+                explanation: "Acute, short-term stress triggers direct sympathetic responses like a dry mouth, nausea, or immediate sweating. Chronic, long-term stress keeps somatic muscle groups continually tense, resulting in persistent tension vascular headaches.",
+                highYield: "Long-term stress symptom = Headaches (tension headaches)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q6",
+                question: "The best way to protect the body from the harmful effects of stress is to:",
+                options: [
+                    { key: "a", text: "Avoid all forms of pressure completely" },
+                    { key: "b", text: "Learn how to manage it" },
+                    { key: "c", text: "React aggressively to vent frustrations" },
+                    { key: "d", text: "Repress emotions internally" }
+                ],
+                correct: "b",
+                explanation: "You cannot completely avoid stress in a medical career or daily life, and bottling up frustration or acting out aggressively worsens health outcomes. Developing coping mechanisms to manage stress prevents physiological exhaustion.",
+                highYield: "Defense against stress = Learning how to manage it."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q7",
+                question: "Extreme fatigue, exhaustion and burnout are all signs of: [Duplicate Question from Bank]",
+                options: [
+                    { key: "a", text: "Short term stress" },
+                    { key: "b", text: "Long term stress" },
+                    { key: "c", text: "Hormonal normalization" },
+                    { key: "d", text: "Acute anxiety attack" }
+                ],
+                correct: "b",
+                explanation: "This is a duplicate question in the exam bank. Burnout and extreme fatigue represent the chronic exhaustion stage of long-term stress.",
+                highYield: "Duplicate item. Verify and select 'Long term stress'."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q8",
+                question: "The type of stress when the body reacts to meet the demands of a physically or emotionally threatening situation is known as: [Duplicate Question from Bank]",
+                options: [
+                    { key: "a", text: "survival stress" },
+                    { key: "b", text: "cognitive stress" },
+                    { key: "c", text: "repressed stress" },
+                    { key: "d", text: "None of the above" }
+                ],
+                correct: "a",
+                explanation: "This is a duplicate question in the exam bank. Meeting immediate threats is characterized as survival stress.",
+                highYield: "Duplicate item. Select 'survival stress'."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q9",
+                question: "Which of the following statements is false?",
+                options: [
+                    { key: "a", text: "A certain amount of stress is positive" },
+                    { key: "b", text: "Stress is an interactive process involving appraisals" },
+                    { key: "c", text: "Stress is caused by external pressures such as work" },
+                    { key: "d", text: "Sustained high stress levels degrade health" }
+                ],
+                correct: "c",
+                explanation: "This statement is false because stress is not simply caused by external events like work. Rather, stress is caused by your internal cognitive appraisal of whether your resources are sufficient to cope with those external events.",
+                highYield: "False statement: Stress is caused solely by external work (it depends on internal cognitive appraisal)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q10",
+                question: "Which of the following is a symptom of short term stress?",
+                options: [
+                    { key: "a", text: "Rapid breathing" },
+                    { key: "b", text: "Chronic digestive ulcers" },
+                    { key: "c", text: "Extreme metabolic burnout" },
+                    { key: "d", text: "Depression and isolation" }
+                ],
+                correct: "a",
+                explanation: "Chronic, long-term stress causes ulcerations, metabolic burnout, and psychiatric changes. An acute, short-term stressor triggers immediate physiological autonomic changes like rapid breathing (hyperventilation) to maximize oxygenation.",
+                highYield: "Short-term stress = Rapid breathing / Autonomic responses."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q11",
+                question: "Which hormone increases in production when the body is under stress?",
+                options: [
+                    { key: "a", text: "Insulin" },
+                    { key: "b", text: "Adrenaline" },
+                    { key: "c", text: "Melatonin" },
+                    { key: "d", text: "Thyroxine" }
+                ],
+                correct: "b",
+                explanation: "Acute sympathetic stress rapidly triggers the adrenal medulla to flood the vascular system with Adrenaline (epinephrine) to speed up the heart, dilate pupils, and redirect blood flow.",
+                highYield: "Primary acute stress hormone = Adrenaline."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q12",
+                question: "Which of the following factors may affect the body's capacity to deal with stress effectively?",
+                options: [
+                    { key: "a", text: "Age" },
+                    { key: "b", text: "Personality type and coping skills" },
+                    { key: "c", text: "Physiological reserves of major organs" },
+                    { key: "d", text: "All of the above." }
+                ],
+                correct: "d",
+                explanation: "Stress tolerance is multifactorial. It is determined by biological age (a), psychological resilience and coping styles (b), and physiological reserve (the organ capacity to handle demands) (c).",
+                highYield: "Stress capacity determinants = Age + Personality + Organ Reserve."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q13",
+                question: "Regarding stress:",
+                options: [
+                    { key: "a", text: "GAS stands for General Adaptation Stability" },
+                    { key: "b", text: "Response models view stress as the non-specific response of the body to the demands placed upon it" },
+                    { key: "c", text: "The third stage of Selye's model is relaxation" },
+                    { key: "d", text: "None of the above" }
+                ],
+                correct: "b",
+                explanation: "Selye's classic biological response model defines stress as the body's non-specific physiological reaction to any demand placed on it. (Note: Selye's model is General Adaptation Syndrome, and the third stage is Exhaustion, not relaxation).",
+                highYield: "Selye Response Model = Non-specific physiological response to demands."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q14",
+                question: "Physiological reactions to stress include all of the following, except:",
+                options: [
+                    { key: "a", text: "Increased blood pressure" },
+                    { key: "b", text: "Increased heart rate" },
+                    { key: "c", text: "Constriction of pupil" },
+                    { key: "d", text: "Inhibition of digestion" }
+                ],
+                correct: "c",
+                explanation: "Sympathetic nervous activation triggers dilation of the pupils (mydriasis) to let in more light for survival. It does not cause constriction (miosis), making 'c' the correct exception.",
+                highYield: "Stress exception = Constriction of pupil (stress dilates pupils)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q15",
+                question: "Regarding stress, all of the following are true, except:",
+                options: [
+                    { key: "a", text: "Major life events are more common causes of daily stress than daily hassles" },
+                    { key: "b", text: "Stress involves an interactive relationship with cognitive appraisals" },
+                    { key: "c", text: "The more uncontrollable the event seems, the more likely it is to be perceived as stressful" },
+                    { key: "d", text: "Stress can be measured using physiological parameters" }
+                ],
+                correct: "a",
+                explanation: "The question asks for the false statement (except). Daily hassles (like traffic or misplacing keys) are actually far more frequent and common causes of daily stress than major, rare life events (like divorce or a death), making statement 'a' false.",
+                highYield: "False statement: Major life events are more common daily stressors than daily hassles."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q16",
+                question: "Regarding stress, all of the following are true, except:",
+                options: [
+                    { key: "a", text: "Type A personality is associated with hostility" },
+                    { key: "b", text: "Defense mechanisms work unconsciously to manage anxiety" },
+                    { key: "c", text: "Sustained cortisol release is immunosuppressive" },
+                    { key: "d", text: "Type B personality strives for achievement with time urgency" }
+                ],
+                correct: "d",
+                explanation: "Type A personality is characterized by competitiveness, time urgency, and hostility. Type B personalities are relaxed, patient, and easygoing, meaning they do not experience constant time urgency, making statement 'd' false.",
+                highYield: "Type B personality has time urgency = False."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q17",
+                question: "The following defence mechanisms used to cope with stress are all correctly matched, except:",
+                options: [
+                    { key: "a", text: "Regression - behaving in a childish manner" },
+                    { key: "b", text: "Projection - Empathy" },
+                    { key: "c", text: "Denial - refusing to accept reality" },
+                    { key: "d", text: "Rationalization - making logical excuses" }
+                ],
+                correct: "b",
+                explanation: "Projection is an immature defense mechanism where you attribute your own unacceptable impulses onto someone else. It has absolutely nothing to do with empathy, making this pair incorrect.",
+                highYield: "Mismatched pair = Projection-Empathy."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q18",
+                question: "During an encounter judged as stressful, cortisol is released by the:",
+                options: [
+                    { key: "a", text: "Thyroid gland" },
+                    { key: "b", text: "Pancreas" },
+                    { key: "c", text: "Pituitary gland" },
+                    { key: "d", text: "Adrenal glands" }
+                ],
+                correct: "d",
+                explanation: "The hypothalamus-pituitary-adrenal (HPA) axis manages chronic stress. Hypothalamic CRH triggers pituitary ACTH, which acts on the Adrenal Glands (specifically the adrenal cortex) to synthesize and release cortisol.",
+                highYield: "Cortisol release site = Adrenal glands."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q19",
+                question: "All of the following are true of post-traumatic stress disorder (PTSD), except:",
+                options: [
+                    { key: "a", text: "It arises within 6 months of exposure to the traumatic event" },
+                    { key: "b", text: "Autonomic disturbances are present" },
+                    { key: "c", text: "About 50% of people exposed to a potentially traumatic event develop the condition" },
+                    { key: "d", text: "Female gender is a vulnerability factor" },
+                    { key: "e", text: "Viewing the dead body of a relative after a disaster is predictive of lower PTSD" }
+                ],
+                correct: "c",
+                explanation: "The question asks for the false statement. While trauma exposure is common, only a minority (roughly 5% to 10% of those exposed to major trauma) develop clinical PTSD. Claiming a 50% development rate is highly inaccurate, making 'c' the correct exception.",
+                highYield: "PTSD exception = 50% of exposed people develop it (this is false)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q20",
+                question: "The release of ________ decreases the effectiveness of the immune system in responding to prolonged stress.",
+                options: [
+                    { key: "a", text: "Corticosteroids" },
+                    { key: "b", text: "Endorphins" },
+                    { key: "c", text: "Dopamine" },
+                    { key: "d", text: "Catecholamines" },
+                    { key: "e", text: "Serotonin" }
+                ],
+                correct: "a",
+                explanation: "Prolonged chronic stress leads to sustained systemic release of Corticosteroids (Cortisol). Cortisol is strongly immunosuppressive—it inhibits white blood cell proliferation and suppresses immune defense pathways.",
+                highYield: "Immunosuppressive stress factor = Corticosteroids."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q21",
+                question: "At the time of acute stress, the adrenal medulla releases ________ that grows heart rate and respiration.",
+                options: [
+                    { key: "a", text: "Endorphins" },
+                    { key: "b", text: "Dopamine" },
+                    { key: "c", text: "Catecholamines" },
+                    { key: "d", text: "Corticosteroids" },
+                    { key: "e", text: "Acetylcholine" }
+                ],
+                correct: "c",
+                explanation: "The adrenal cortex handles chronic corticosteroids, but the Adrenal Medulla handles acute, fast stress. It releases Catecholamines (Adrenaline and Noradrenaline) to rapidly elevate heart rate, cardiac output, and respiration rates.",
+                highYield: "Acute stress medulla release = Catecholamines (Adrenaline/Noradrenaline)."
+            },
+            {
+                chapter: 16,
+                chapterTitle: "Psychology of Stress",
+                id: "c16_q22",
+                question: "________ personalities are at a major risk for coronary heart disease.",
+                options: [
+                    { key: "a", text: "Type D" },
+                    { key: "b", text: "Type B" },
+                    { key: "c", text: "Optimistic" },
+                    { key: "d", text: "Type C" },
+                    { key: "e", text: "Type A" }
+                ],
+                correct: "e",
+                explanation: "Type A personalities exhibit high hostility, impatience, and aggressive competitiveness. Longitudinal studies confirm that the hostility component of Type A behavior places them at a significantly higher risk for coronary heart disease.",
+                highYield: "Coronary heart disease risk personality = Type A."
+            },
+
+            // CHAPTER 18: SENSORY DEPRIVATION
+            {
+                chapter: 18,
+                chapterTitle: "Sensory Deprivation",
+                chapterDesc: "Effects of sensory monotony, clinical presentations, and neurochemical adjustments under deprivation.",
+                id: "c18_q1",
+                question: "Which of the following is wrong about sensory deprivation?",
+                options: [
+                    { key: "a", text: "It is the result of increased sensory input." },
+                    { key: "b", text: "Caused by sensory monotony." },
+                    { key: "c", text: "There is absolute absence of external sensory stimuli." },
+                    { key: "d", text: "There is increased level of nor-epinephrine level." }
+                ],
+                correct: "a",
+                explanation: "Sensory deprivation is defined as the reduction or absolute absence of external sensory stimuli, or a state of sensory monotony. Therefore, stating that it is the result of increased sensory input is fundamentally false.",
+                highYield: "Sensory deprivation error = Caused by increased input (false, it is decreased)."
+            },
+            {
+                chapter: 18,
+                chapterTitle: "Sensory Deprivation",
+                id: "c18_q2",
+                question: "Patients who are isolated in wars like intensive care units are to develop symptoms of:",
+                options: [
+                    { key: "a", text: "Agression." },
+                    { key: "b", text: "Frustration." },
+                    { key: "c", text: "Amnesia." },
+                    { key: "d", text: "Sensory deprivation." }
+                ],
+                correct: "d",
+                explanation: "Patients confined to highly restricted, unchanging environments like Intensive Care Units (ICUs) or isolation wards receive highly repetitive, unvarying sensory stimuli. This profound lack of meaningful environmental variety deprives the central nervous system of essential processing variance, precipitating clinical sensory deprivation.",
+                highYield: "ICU isolation / Machine beeps = Sensory Deprivation (ICU psychosis)."
+            },
+            {
+                chapter: 18,
+                chapterTitle: "Sensory Deprivation",
+                id: "c18_q3",
+                question: "Easy suggestibility, behavioral disturbances, Irritability and hallucinations are symptoms of:",
+                options: [
+                    { key: "a", text: "Dementia" },
+                    { key: "b", text: "Cerebellar lesions" },
+                    { key: "c", text: "Sensory deprivation." },
+                    { key: "d", text: "Retrograde amnesia" }
+                ],
+                correct: "c",
+                explanation: "When the human brain is cut off from normal structural sensory input, it struggles to maintain its baseline cognitive anchoring. To compensate for the lack of external reality data, the brain begins to generate its own internal perceptions, manifesting as perceptual illusions or full-fledged hallucinations. This state rapidly leads to profound behavioral disturbances, emotional irritability, and a highly vulnerable state of hyper-suggestibility.",
+                highYield: "Hallucinations + Easy Suggestibility + Monotony = Sensory Deprivation."
+            },
+            {
+                chapter: 18,
+                chapterTitle: "Sensory Deprivation",
+                id: "c18_q4",
+                question: "All of the following are effects of sensory deprivation except:",
+                options: [
+                    { key: "a", text: "Hallucinations and illusions" },
+                    { key: "b", text: "Impaired focus and concentration" },
+                    { key: "c", text: "Acute anxiety" },
+                    { key: "d", text: "Decreased sensitivity to pain." }
+                ],
+                correct: "d",
+                explanation: "Sensory deprivation causes a hyper-reactivity of the remaining baseline nervous system functions. Because the brain is starved of regular ambient stimuli, its overall threshold for sensory processing drops, making the individual more sensitive to physical discomfort and pain (hyperalgesia), rather than less.",
+                highYield: "Sensory deprivation exception = Decreased pain sensitivity (it increases)."
+            },
+
+            // CHAPTER 19: SOCIAL PSYCHOLOGY
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                chapterDesc: "Locus of control, cognitive dissonance (Festinger), conformity, leadership styles, prejudice, and attribution theory.",
+                id: "c19_q1",
+                question: "Locus of control refers to",
+                options: [
+                    { key: "a", text: "The physical motor brain coordination systems" },
+                    { key: "b", text: "A cognitive bias toward selecting middle options on surveys" },
+                    { key: "c", text: "The ability to control emotional outbursts in groups" },
+                    { key: "d", text: "Placing the onus of responsibility within or outside self" }
+                ],
+                correct: "d",
+                explanation: "Developed by Julian Rotter, 'Locus of Control' is a core psychological concept reflecting an individual's underlying belief system regarding what forces dictate their life outcomes. A person with an internal locus of control believes their own behaviors and hard work drive successes, whereas external places responsibility on luck, fate, or circumstances.",
+                highYield: "Locus of control = Responsibility within (internal) or outside (external) self."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q2",
+                question: "Cognitive dissonance can result in a change in",
+                options: [
+                    { key: "a", text: "Heredity" },
+                    { key: "b", text: "Motor reflexes" },
+                    { key: "c", text: "Sensory thresholds" },
+                    { key: "d", text: "Intelligence quotient" },
+                    { key: "e", text: "Attitudes" }
+                ],
+                correct: "e",
+                explanation: "Leon Festinger's Cognitive Dissonance Theory dictates that holding two contradictory cognitions (or a belief that clashes with an action) produces an uncomfortable state of psychological tension. Because humans possess an inherent drive to minimize this discomfort, and past behavior cannot be rewritten, individuals will actively shift their internal attitudes and beliefs to match their actions.",
+                highYield: "Cognitive dissonance outcome = Attitude change."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q3",
+                question: "In social psychology, conformity refers to which of the following.",
+                options: [
+                    { key: "a", text: "Obeying a direct command from a high-status leader" },
+                    { key: "b", text: "A change in belief or behaviour in response to group pressure" },
+                    { key: "c", text: "Attributing behavior to situational factors" },
+                    { key: "d", text: "An automated biological response to a threat" }
+                ],
+                correct: "b",
+                explanation: "Conformity is defined as the act of matching attitudes, beliefs, and behaviors to prevailing group norms or social pressures. It is distinct from obedience (which is a direct response to an explicit command from an authority figure).",
+                highYield: "Conformity = Response to group pressure."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q4",
+                question: "A family who migrated to the U.S.A successfully manages to adapt to the culture (especially at work), whilst managing to retain some of their traditions and beliefs. This is an example of which of the following?",
+                options: [
+                    { key: "a", text: "Assimilation" },
+                    { key: "b", text: "Acculturation" },
+                    { key: "c", text: "Conformity" },
+                    { key: "d", text: "Locus projection" }
+                ],
+                correct: "b",
+                explanation: "Acculturation represents a dual-process psychological transition where an individual or group adopts the cultural markers, language, and functional habits of a host culture while successfully preserving their original heritage, traditions, and core values.",
+                highYield: "Adapt to new culture + Retain original traditions = Acculturation."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q5",
+                question: "A doctor leading a clinical team is most likely to create commitment rather than compliance by using which leadership style?",
+                options: [
+                    { key: "a", text: "Authoritarian" },
+                    { key: "b", text: "Autocratic" },
+                    { key: "c", text: "Laissez-faire" },
+                    { key: "d", text: "Democratic" }
+                ],
+                correct: "d",
+                explanation: "A democratic leadership style invites shared decision-making, open communication, and active collaboration. By valuing the input of the clinical staff, the leader builds intrinsic motivation and organizational buy-in (commitment).",
+                highYield: "Commitment (buy-in) creator = Democratic style. Compliance (rules only) = Autocratic."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q6",
+                question: "Social discrimination is most likely to stem from",
+                options: [
+                    { key: "a", text: "Cognitive dissonance reduction" },
+                    { key: "b", text: "Prejudices arising from stereotypes" },
+                    { key: "c", text: "Internal locus of control" },
+                    { key: "d", text: "Somatic drive activation" }
+                ],
+                correct: "b",
+                explanation: "In social psychology, there is a clear cognitive-to-behavioral progression: Stereotypes are the generalized cognitive beliefs about a group; Prejudice is the affective, emotional attitude based on the stereotype; and Discrimination is the actual behavioral unfair treatment.",
+                highYield: "Social discrimination root = Prejudice arising from stereotypes."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q7",
+                question: "Cognitive dissonance theory does not include",
+                options: [
+                    { key: "a", text: "Selective exposure" },
+                    { key: "b", text: "Attributional principles" },
+                    { key: "c", text: "Selective attention" },
+                    { key: "d", text: "Selective interpretation" }
+                ],
+                correct: "b",
+                explanation: "Cognitive dissonance relies on selective safety behaviors (selective exposure, selective attention, selective interpretation, and selective perception) to filter conflicting details. Attributional principles belong to a separate branch (Attribution Theory) focusing on how we explain causes.",
+                highYield: "Cognitive dissonance mismatch = Attributional principles."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q8",
+                question: "In an experiment in social psychology, trainee soldiers are made to eat fried cockroaches. Eating them may involve:",
+                options: [
+                    { key: "a", text: "Development of phobias" },
+                    { key: "b", text: "Adoption of new cognitions" },
+                    { key: "c", text: "Sensory adaptation" },
+                    { key: "d", text: "Primary drive satisfaction" }
+                ],
+                correct: "b",
+                explanation: "Eating a repulsive item (like a cockroach) under instructions creates a major conflict between the behavior ('I just ate a bug') and standard belief ('I don't eat disgusting things'). To bridge this gap and reduce distress, the individual must adopt new cognitions, such as convincing themselves that 'cockroaches are actually a highly nutritious, premium protein'.",
+                highYield: "Eating cockroaches / Cognitive conflict = Adoption of new cognitions."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q9",
+                question: "The psychology of attribution:",
+                options: [
+                    { key: "a", text: "Studies the cognitive errors of the self-serving bias" },
+                    { key: "b", text: "Tracks the internal locus of control across childhood" },
+                    { key: "c", text: "Refers to the cognitive labelling theory which assigns causal explanations to observed events" },
+                    { key: "d", text: "Is the emotional feeling toward outgroup stereotypes" }
+                ],
+                correct: "c",
+                explanation: "Attribution theory focuses squarely on how everyday individuals interpret and assign causes to the events and behaviors around them. It is the cognitive labeling theory that assigns causal explanations to observed events.",
+                highYield: "Attribution definition = Cognitive labeling theory assigning causal explanations."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q10",
+                question: "Changes in attitudes can be brought about by",
+                options: [
+                    { key: "a", text: "Obedience" },
+                    { key: "b", text: "Persuasion" },
+                    { key: "c", text: "Conformity" },
+                    { key: "d", text: "Coercion" }
+                ],
+                correct: "b",
+                explanation: "Persuasion is defined as an active, deliberate communication method designed to guide a person toward adopting an attitude, belief, or action. While obedience and conformity alter immediate behaviors, they often fail to alter deep underlying internal attitudes.",
+                highYield: "Attitude change mechanism = Persuasion."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q11",
+                question: "Central tendency bias is a common occurrence on",
+                options: [
+                    { key: "a", text: "Likert scales" },
+                    { key: "b", text: "Projective personality exams" },
+                    { key: "c", text: "Wechsler adult IQ subtests" },
+                    { key: "d", text: "Homeostatic drive measurements" }
+                ],
+                correct: "a",
+                explanation: "Central tendency bias is a rating error where respondents avoid choosing extreme options (e.g., 'strongly agree' or 'strongly disagree') and instead cluster answers safely around middle or neutral options, very common on multi-point Likert scales.",
+                highYield: "Central tendency bias = Likert scales."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q12",
+                question: "The drive-theory of aggressive behaviour states that aggression results from",
+                options: [
+                    { key: "a", text: "Imitative modeling of parent icons" },
+                    { key: "b", text: "Poor frustration tolerance" },
+                    { key: "c", text: "Genetic over-expression of epinephrine" },
+                    { key: "d", text: "Limbic system damage" }
+                ],
+                correct: "b",
+                explanation: "Drive theories of aggression (like the Frustration-Aggression Hypothesis) argue that blocking a goal creates frustration. If an individual has a low threshold for managing this internal tension (poor frustration tolerance), that built-up drive triggers aggression to vent the energy.",
+                highYield: "Aggressive drive theory = Poor frustration tolerance."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q13",
+                question: "The theory of mind is not well developed in which of the following disorders?",
+                options: [
+                    { key: "a", text: "Generalized anxiety disorder" },
+                    { key: "b", text: "Chronic clinical depression" },
+                    { key: "c", text: "Schizophrenic hallucinations" },
+                    { key: "d", text: "Autistic spectrum disorders" }
+                ],
+                correct: "d",
+                explanation: "Theory of Mind (ToM) is the cognitive capacity to attribute mental states (beliefs, desires, knowledge, emotions) to oneself and others. A core neurodevelopmental feature of Autistic Spectrum Disorders (ASD) is a significant challenge or delay in developing this capacity.",
+                highYield: "Theory of mind deficits = Autistic Spectrum Disorders."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q14",
+                question: "Vulnerability to conform with the group is more in those that are",
+                options: [
+                    { key: "a", text: "Less intelligent" },
+                    { key: "b", text: "Highly extroverted" },
+                    { key: "c", text: "Highly assertive" },
+                    { key: "d", text: "Low in empathy" }
+                ],
+                correct: "a",
+                explanation: "Meta-analyses in social psychology demonstrate that individuals who display lower confidence in their own analytical reasoning or lower overall cognitive self-efficacy are significantly more likely to defer to the collective judgment of a group (conformity).",
+                highYield: "More likely to conform = Less intelligent / low task confidence."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q15",
+                question: "The first aspect of self-concept to develop is the",
+                options: [
+                    { key: "a", text: "Self-esteem" },
+                    { key: "b", text: "Social self" },
+                    { key: "c", text: "Academic self" },
+                    { key: "d", text: "Ideal self" },
+                    { key: "e", text: "Bodily self" }
+                ],
+                correct: "e",
+                explanation: "Developmentally, an infant's first realization of selfhood begins with the physical self. Long before formulating abstract concepts of self-esteem or ideal self, infants must learn to delineate their own physical body boundaries from the surrounding environment.",
+                highYield: "First self-concept dimension = Bodily self."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q16",
+                question: "Which one of the following is a secondary drive?",
+                options: [
+                    { key: "a", text: "Hunger" },
+                    { key: "b", text: "Thirst" },
+                    { key: "c", text: "Sex" },
+                    { key: "d", text: "Play" },
+                    { key: "e", text: "None of the above" }
+                ],
+                correct: "e",
+                explanation: "Primary drives are biological, innate tissue needs (hunger, thirst, sex). Play is a primary curiosity behavior. Secondary drives are non-biological, learned drives (e.g., money, status). Because no secondary drive is listed, 'None of the above' is correct.",
+                highYield: "Secondary drive check: Hunger/thirst/sex/play are primary. Correct answer is None of the above."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q17",
+                question: "Attitudes do not always correlate with one's behaviours. The attitudes that most accurately predict behaviour are those that are",
+                options: [
+                    { key: "a", text: "Broad and flexible" },
+                    { key: "b", text: "Unconsciously repressed" },
+                    { key: "c", text: "Acquired recently" },
+                    { key: "d", text: "Highly volatile" },
+                    { key: "e", text: "Strong and consistent" }
+                ],
+                correct: "e",
+                explanation: "According to attitude-behavior consistency principles, an attitude is a reliable predictor of actual action only when it is deeply entrenched, held with high conviction, clear, and highly consistent across cognitive and affective domains.",
+                highYield: "Predicts behavior = Strong and consistent attitudes."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q18",
+                question: "A candidate who has appeared for a mock exam before the actual exam scores better than a candidate who has not. This is called",
+                options: [
+                    { key: "a", text: "Practice effect" },
+                    { key: "b", text: "Placebo control" },
+                    { key: "c", text: "Selection bias" },
+                    { key: "d", text: "Observer bias" }
+                ],
+                correct: "a",
+                explanation: "The practice effect is an improvement in performance on a task resulting from previous exposure to, or repetition of, the same or highly similar testing formats. It reduces test anxiety and improves cognitive efficiency independent of an increase in baseline knowledge.",
+                highYield: "Familiarity through mock testing = Practice effect."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q19",
+                question: "A patient feels unhappy with respect to one aspect of his life. Soon he observes that this unhappiness affects several other aspects of his life as well, resulting in a depressed state of mind. Which of the following types of cognitive bias is most likely to be relevant to this description?",
+                options: [
+                    { key: "a", text: "Domino effect" },
+                    { key: "b", text: "Self-serving bias" },
+                    { key: "c", text: "Confirmation bias" },
+                    { key: "d", text: "Framing effect" }
+                ],
+                correct: "a",
+                explanation: "In cognitive and behavioral contexts, the domino effect describes a chain reaction where a single isolated psychological shift or negative life event triggers a cascade of subsequent disruptions across multiple interconnected areas of life, leading to general depression.",
+                highYield: "One negative aspect triggers cascade of others = Domino effect."
+            },
+            {
+                chapter: 19,
+                chapterTitle: "Social Psychology",
+                id: "c19_q20",
+                question: "Tom is a student who attributes a good grade on an exam to his intelligence and hard work but a poor grade to the teacher's poor ability and unfair test questions. He is exhibiting:",
+                options: [
+                    { key: "a", text: "The fundamental attribution error" },
+                    { key: "b", text: "The domino effect" },
+                    { key: "c", text: "Confirmation bias" },
+                    { key: "d", text: "Self-serving bias" }
+                ],
+                correct: "d",
+                explanation: "The self-serving bias is an attributional error where individuals protect self-esteem by taking personal credit for positive outcomes (internal attributions) while projecting blame for negative outcomes onto external environmental factors (external attributions).",
+                highYield: "Success is internal, failure is external = Self-serving bias."
+            },
+
+            // CHAPTER 20: PSYCHOLOGY OF AGGRESSION AND VIOLENCE
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                chapterDesc: "Premeditated vs reactive models, evolutionary adaptive triggers, HPA and biochemical profiles of violence.",
+                id: "c20_q1",
+                question: "Aggression always",
+                options: [
+                    { key: "a", text: "Requires physical pain" },
+                    { key: "b", text: "Involves intent to harm someone" },
+                    { key: "c", text: "Requires emotional arousal" },
+                    { key: "d", text: "Requires deliberate provocation" }
+                ],
+                correct: "b",
+                explanation: "In psychology, the foundational definition of aggression is any behavior directed toward another individual that is carried out with the proximate intent to cause harm. The target must be motivated to avoid the behavior. It does not always require physical pain (verbal aggression counts), emotional arousal (instrumental aggression is cold and calculated), or deliberate provocation.",
+                highYield: "Aggression core requirement = Intent to harm."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q2",
+                question: "The murders committed by mobster \"hit men\" provide an example of",
+                options: [
+                    { key: "a", text: "Emotional aggression" },
+                    { key: "b", text: "Instrumental aggression" },
+                    { key: "c", text: "Hostile aggression" },
+                    { key: "d", text: "Reactive aggression" }
+                ],
+                correct: "b",
+                explanation: "Instrumental aggression (also known as proactive aggression) is a premeditated, cold-blooded behavior used as a means to an end. The primary goal is not to cause pain out of anger, but to achieve a separate objective—such as financial gain, power, or securing status. This contrasts with emotional/hostile aggression, which is driven by intense anger and a reactive desire to inflict injury.",
+                highYield: "Mobster / Calculated goal-seeking violence = Instrumental aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q3",
+                question: "To know whether people are frustrated we need to know",
+                options: [
+                    { key: "a", text: "Their raw wealth baseline" },
+                    { key: "b", text: "Their immediate environment layout" },
+                    { key: "c", text: "Their physiological endocrine parameters" },
+                    { key: "d", text: "Their expectations and their attainment" }
+                ],
+                correct: "d",
+                explanation: "According to modern psychological models of aggression (such as the Relative Deprivation Theory), frustration is not simply a matter of having nothing. Instead, it is the subjective gap between expectations (what people believe they rightfully deserve or expect to achieve) and attainment (what they actually get). If expectations are high but attainment is low, frustration peaks.",
+                highYield: "Frustration source = Gap between expectations and actual attainment."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q4",
+                question: "In a revision of frustration aggression theory, Berkowitz theorized that",
+                options: [
+                    { key: "a", text: "Frustration directly and automatically activates physical violence" },
+                    { key: "b", text: "Aggression cues can release bottled-up anger" },
+                    { key: "c", text: "Cognitive dissonance dictates the intensity of reaction" },
+                    { key: "d", text: "Hormonal factors play zero role in frustration adaptation" }
+                ],
+                correct: "b",
+                explanation: "Leonard Berkowitz revised the classic Frustration-Aggression Hypothesis by introducing the Cognitive Neoassociation Analysis. He proposed that frustration creates a general state of negative affect (anger), but this anger only converts into actual aggressive behavior if environmental aggression cues (such as the presence of a weapon or a hated object) are present to trigger or 'release' that response.",
+                highYield: "Berkowitz Revision = Aggression cues trigger/release bottled-up anger."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q5",
+                question: "A person kicking a cat after losing a game of checkers is an example of",
+                options: [
+                    { key: "a", text: "Projection" },
+                    { key: "b", text: "Sublimation" },
+                    { key: "c", text: "Rationalization" },
+                    { key: "d", text: "Displacement" }
+                ],
+                correct: "d",
+                explanation: "Displacement is a psychological defense mechanism where an individual redirects an aggressive impulse away from the original, threatening source of frustration (the opponent or the game itself) and targets a safer, less threatening substitute (an innocent animal or object).",
+                highYield: "Venting on safer target (kicking cat after losing) = Displacement."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q6",
+                question: "Research has shown a positive correlation between aggression and the level of",
+                options: [
+                    { key: "a", text: "Estrogen" },
+                    { key: "b", text: "Testosterone" },
+                    { key: "c", text: "GABA" },
+                    { key: "d", text: "Melatonin" }
+                ],
+                correct: "b",
+                explanation: "Extensive neuroendocrine research demonstrates a well-documented positive correlation between the androgen hormone testosterone and heightened levels of competitiveness, dominance seeking, and overt physical aggression. Conversely, neurotransmitters like GABA and serotonin generally exert an inhibitory, regulatory effect on aggressive behaviors.",
+                highYield: "Aggression hormone correlation = Testosterone."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q7",
+                question: "Name three explanation of group aggression",
+                options: [
+                    { key: "a", text: "Importation model, deprivation model, xenophobia" },
+                    { key: "b", text: "Social learning, cognitive neoassociation, relative deprivation" },
+                    { key: "c", text: "Type A patterns, frustration, displacement" },
+                    { key: "d", text: "Classical pairing, operant reinforcement, practice effect" }
+                ],
+                correct: "a",
+                explanation: "Group and institutional aggression (especially in environments like prisons) are classically explained by the Importation model (individuals bring pre-existing aggressive traits in), the Deprivation model (the stressful, stripped environment breeds collective aggression), and Xenophobia (evolutionary/social prejudice and hostility toward out-group members).",
+                highYield: "Group aggression determinants = Importation model, deprivation model, xenophobia."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q8",
+                question: "What are the evolutionary explanations of Aggression?",
+                options: [
+                    { key: "a", text: "Social learning, modeling, observational imitation" },
+                    { key: "b", text: "Sexual jealousy, infidelity" },
+                    { key: "c", text: "Amygdala hyper-reactivity, serotonin deficit" },
+                    { key: "d", text: "Relative deprivation, curvilinear temperature shifts" }
+                ],
+                correct: "b",
+                explanation: "From an evolutionary psychology perspective, male aggression historically evolved to secure resources, deter reproductive rivals, and retain mates. Sexual jealousy and the threat of infidelity are primary adaptive triggers for aggression, serving to prevent cuckoldry and ensure paternity certainty.",
+                highYield: "Evolutionary aggression triggers = Sexual jealousy, infidelity."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q9",
+                question: "What are the neural explanations of Aggression?",
+                options: [
+                    { key: "a", text: "Importation model and deprivation parameters" },
+                    { key: "b", text: "Frustration, displacement, relative expectations" },
+                    { key: "c", text: "Twin studies and adoption methodology" },
+                    { key: "d", text: "Serotonin, dopamine, testosterone" }
+                ],
+                correct: "d",
+                explanation: "Neural and biochemical explanations focus on brain structures (like the amygdala and prefrontal cortex) and chemical messengers. This explicitly involves neurotransmitters like serotonin (low levels disrupt impulse control) and dopamine (involved in reward pathways), along with modulating hormones like testosterone.",
+                highYield: "Neural/Chemical aggression factors = Serotonin, dopamine, testosterone."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q10",
+                question: "What are the genetic explanations of Aggression and what types of studies do you need to mention?",
+                options: [
+                    { key: "a", text: "Curvilinear analysis and climate correlation studies" },
+                    { key: "b", text: "Observation studies and environmental stress testing" },
+                    { key: "c", text: "Attribution studies and locus of control scales" },
+                    { key: "d", text: "Genes MAOA, twin studies, adoption studies" }
+                ],
+                correct: "d",
+                explanation: "Genetic explanations investigate the heritability of aggressive behaviors. High-yield frameworks require studying the MAOA gene (the 'warrior gene,' which regulates monoamine metabolism) using methodology that separates nature from nurture, specifically twin studies (comparing monozygotic vs. dizygotic twins) and adoption studies.",
+                highYield: "Genetic aggression = MAOA gene, twin and adoption studies."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q11",
+                question: "Which personality type has been associated with more competitiveness, impatience and hostile aggression?",
+                options: [
+                    { key: "a", text: "Type B" },
+                    { key: "b", text: "Type A" },
+                    { key: "c", text: "Type C" },
+                    { key: "d", text: "Type D" }
+                ],
+                correct: "b",
+                explanation: "Type A behavior pattern is characterized by a chronic sense of time urgency, intense competitiveness, high achievement orientation, and a notable predisposition toward irritability, impatience, and hostile aggression. This frequent activation of the sympathetic nervous system places Type A individuals at a significantly higher risk for coronary heart disease.",
+                highYield: "Hostile aggression, competitiveness, impatience = Type A personality."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q12",
+                question: "Which of these factors is not a situational factor which may result in aggression?",
+                options: [
+                    { key: "a", text: "Extreme overcrowding" },
+                    { key: "b", text: "Harsh physical environment" },
+                    { key: "c", text: "Severe social deprivation" },
+                    { key: "d", text: "Attribution" }
+                ],
+                correct: "d",
+                explanation: "Situational factors are external, environmental variables that trigger or increase the likelihood of violence, such as a harsh physical environment, extreme overcrowding, or severe social deprivation. Attribution is an internal, cognitive process involving how a person interprets someone else's behavior, making it a psychological/cognitive factor rather than an environmental situational one.",
+                highYield: "Aggression exception to situational factors = Attribution (it is a cognitive process)."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q13",
+                question: "What is a relationship between heat and violent crime?",
+                options: [
+                    { key: "a", text: "Linear positive correlation" },
+                    { key: "b", text: "Curvilinear" },
+                    { key: "c", text: "Inverted direct negative correlation" },
+                    { key: "d", text: "No correlation exists" }
+                ],
+                correct: "b",
+                explanation: "The relationship between temperature and aggression is best described as curvilinear (specifically an inverted U-shape). As the temperature rises, discomfort increases, causing a steady rise in irritability and violent crime (a positive correlation up to a point). However, during extreme, oppressive heat waves, aggression drops because individuals become physically exhausted and shift motivation toward cooling down.",
+                highYield: "Heat and violent crime relationship = Curvilinear."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q14",
+                question: "According to Freud what function does aggression perform?",
+                options: [
+                    { key: "a", text: "Promotes survival" },
+                    { key: "b", text: "Self-destruction" },
+                    { key: "c", text: "Restore balance" },
+                    { key: "d", text: "Pieces the ego" }
+                ],
+                correct: "b",
+                explanation: "In his later psychoanalytic theories, Sigmund Freud introduced Thanatos (the death drive), an innate biological drive toward death, non-existence, and self-destruction. Freud argued that the ego protects the self by using defense mechanisms to channel this internal, destructive energy outward toward others, manifesting as outward interpersonal aggression.",
+                highYield: "Freud aggression function = Self-destruction redirection."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q15",
+                question: "Physical & Verbal behavior intended to hurt someone is called:",
+                options: [
+                    { key: "a", text: "Attack" },
+                    { key: "b", text: "Perception" },
+                    { key: "c", text: "Aggression" },
+                    { key: "d", text: "None of above" }
+                ],
+                correct: "c",
+                explanation: "This is the core, universal definition of aggression in behavioral sciences. It encompasses both overt physical actions (hitting, destroying properties) and verbal actions (insults, character attacks) as long as the underlying intent is to cause harm or distress to a living being.",
+                highYield: "Behavior intended to hurt = Aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q16",
+                question: "Verbal aggression verbally by means of:",
+                options: [
+                    { key: "a", text: "Killing someone" },
+                    { key: "b", text: "Insult or attempts to damage another's reputation" },
+                    { key: "c", text: "Both of these" },
+                    { key: "d", text: "None of the above" }
+                ],
+                correct: "b",
+                explanation: "Unlike physical violence, verbal aggression achieves its harmful intent via non-physical, linguistic means. This is explicitly executed through direct insults, screaming, or spreading malicious rumors designed to inflict psychological pain or systematically damage the target's social reputation.",
+                highYield: "Verbal aggression = Insult or attempts to damage another's reputation."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q17",
+                question: "Children shows their aggression by:",
+                options: [
+                    { key: "a", text: "Playing" },
+                    { key: "b", text: "Laughing" },
+                    { key: "c", text: "Destroying toys" },
+                    { key: "d", text: "None" }
+                ],
+                correct: "c",
+                explanation: "Due to underdeveloped verbal skills and low impulse control, young children typically express anger and frustration through instrumental or destructive physical behaviors. Destroying toys, throwing objects, or tearing pages out of a book are primary behavioral manifestations of early childhood aggression.",
+                highYield: "Child aggression = Destroying toys."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q18",
+                question: "How many types of aggression?",
+                options: [
+                    { key: "a", text: "2" },
+                    { key: "b", text: "3" },
+                    { key: "c", text: "4" },
+                    { key: "d", text: "5" }
+                ],
+                correct: "a",
+                explanation: "While aggression can be split into multiple sub-categories across research, standard psychological and psychiatric curriculums classify aggression fundamentally into 2 main clinical types: Hostile (reactive/emotional) aggression and Instrumental (proactive) aggression.",
+                highYield: "Types of aggression = 2 (Hostile, Instrumental)."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q19",
+                question: "How many types of Hostile aggression?",
+                options: [
+                    { key: "a", text: "3" },
+                    { key: "b", text: "4" },
+                    { key: "c", text: "7" },
+                    { key: "d", text: "11" }
+                ],
+                correct: "a",
+                explanation: "Under standard behavioral taxonomies used in this curriculum, hostile aggression is categorized into 3 operational modalities: Physical aggression (direct bodily harm), Verbal aggression (spoken harm), and Relational/Social aggression (covert harm aimed at relationships or social standing).",
+                highYield: "Hostile aggression types = 3 (Physical, Verbal, Relational)."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q20",
+                question: "The leading researches into SLT and aggression were who?",
+                options: [
+                    { key: "a", text: "heller" },
+                    { key: "b", text: "bandura" },
+                    { key: "c", text: "keller and wander" },
+                    { key: "d", text: "zimbardo" }
+                ],
+                correct: "b",
+                explanation: "Albert Bandura is the pioneering psychologist who formulated Social Learning Theory (SLT). Through his famous 1961 Bobo Doll experiments, Bandura conclusively demonstrated that aggression is heavily acquired through vicarious learning—meaning children observe, model, and imitate aggressive behaviors displayed by adult role models when they see those behaviors go unpunished.",
+                highYield: "SLT aggression research leader = Bandura."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q21",
+                question: "We attack hurt and sometimes kill each other?",
+                options: [
+                    { key: "a", text: "Aggression" },
+                    { key: "b", text: "Perception" },
+                    { key: "c", text: "Direct Aggression" },
+                    { key: "d", text: "Active Aggression" }
+                ],
+                correct: "a",
+                explanation: "Direct physical acts of violence—ranging from assault to homicide—are the most severe and explicit behavioral manifestations of interpersonal aggression.",
+                highYield: "Attacking/killing each other = Aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q22",
+                question: "Children destroying their toys, fearing the pages of a copy.",
+                options: [
+                    { key: "a", text: "Perception" },
+                    { key: "b", text: "Both" },
+                    { key: "c", text: "Aggression" },
+                    { key: "d", text: "None of these" }
+                ],
+                correct: "c",
+                explanation: "(Note: The word 'fearing' in your text is a clear OCR scanner typo for 'tearing'). Intentional acts of destruction directed at property, such as a child tearing the pages out of a copybook or breaking their toys when frustrated, are verified behavioral indicators of aggression.",
+                highYield: "Breaking toys / tearing pages = Aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q23",
+                question: "Types of aggression",
+                options: [
+                    { key: "a", text: "Selectively Stimuli" },
+                    { key: "b", text: "Organizing" },
+                    { key: "c", text: "Receiving Stimuli" },
+                    { key: "d", text: "Hostile Aggression" }
+                ],
+                correct: "d",
+                explanation: "Out of the options provided (which include unrelated cognitive processing terms like 'selecting stimuli' or 'organizing'), Hostile Aggression is the only valid, established psychological classification of aggression listed.",
+                highYield: "Types of aggression option = Hostile Aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q24",
+                question: "He starts hurting himself with a long-time plan.",
+                options: [
+                    { key: "a", text: "Active Aggression" },
+                    { key: "b", text: "Passive Aggression" },
+                    { key: "c", text: "Direct Aggression" },
+                    { key: "d", text: "Sublimated Aggression" }
+                ],
+                correct: "b",
+                explanation: "In traditional behavioral frameworks, self-harm tracks along direct vs. indirect lines. When someone inflicts prolonged, slow-acting harm upon themselves through chronic lifestyle choices (rather than an immediate crisis action), it falls under the clinical umbrella of indirect or passive self-aggression.",
+                highYield: "Hurting self with a long-term plan = Passive Aggression."
+            },
+            {
+                chapter: 20,
+                chapterTitle: "Psychology of Aggression and Violence",
+                id: "c20_q25",
+                question: "Passive Aggression",
+                options: [
+                    { key: "a", text: "Suicide attempt" },
+                    { key: "b", text: "Smoking" },
+                    { key: "c", text: "Cutting veins" },
+                    { key: "d", text: "Self-mutilation" }
+                ],
+                correct: "b",
+                explanation: "Immediate, overt acts of self-harm like cutting one's nerves or jumping to commit suicide are forms of direct/active self-aggression. Conversely, smoking, severe substance abuse, or chronic refusal of medical care are classic examples of passive self-aggression because the individual is engaging in a prolonged, long-term plan of self-sabotage and slow somatic harm.",
+                highYield: "Passive Aggression example = Smoking."
+            }
+        ];
+
+        // State Management
+        let currentChapter = 12;
+        let isStudyMode = false; // Active Recall defaults to ON
+        let bookmarkedIds = new Set(JSON.parse(localStorage.getItem('mcq_bookmarks_2') || '[]'));
+        let answeredQuestions = JSON.parse(localStorage.getItem('mcq_answered_2') || '{}');
+        let currentFilter = 'all'; 
+        let searchQuery = '';
+
+        window.onload = function() {
+            lucide.createIcons();
+            loadChapterNavigation();
+            renderActiveWorkspace();
+            updateGlobalStats();
+        };
+
+        // Navigation Menu
+        function loadChapterNavigation() {
+            const container = document.getElementById('chapterList');
+            container.innerHTML = '';
+
+            const chapters = [12, 14, 15, 16, 18, 19, 20];
+            const titles = {
+                12: "Psychology of Sleep",
+                14: "Motivation",
+                15: "Emotions",
+                16: "Psychology of Stress",
+                18: "Sensory Deprivation",
+                19: "Social Psychology",
+                20: "Aggression & Violence"
+            };
+
+            chapters.forEach(ch => {
+                const isSelected = ch === currentChapter;
+                const chapterMcqs = mcqData.filter(q => q.chapter === ch);
+                
+                let completed = 0;
+                chapterMcqs.forEach(q => {
+                    if (answeredQuestions[q.id]) completed++;
+                });
+
+                const badgeColor = isSelected ? 'bg-emerald-400 text-gray-950' : 'bg-gray-800 text-gray-400';
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full flex items-center justify-between text-left p-2.5 rounded-xl text-xs font-semibold transition-all ${
+                    isSelected 
+                        ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30' 
+                        : 'text-gray-400 hover:bg-gray-900 border border-transparent hover:text-gray-200'
+                }`;
+                btn.onclick = () => selectChapter(ch);
+                btn.innerHTML = `
+                    <span class="truncate pr-2">Ch ${ch}: ${titles[ch]}</span>
+                    <span class="font-mono text-[10px] px-1.5 py-0.5 rounded-md shrink-0 ${badgeColor}">${completed}/${chapterMcqs.length}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function selectChapter(num) {
+            currentChapter = num;
+            currentFilter = 'all';
+            
+            document.getElementById('btnFilterAll').className = "py-2 px-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold text-center transition-all";
+            document.getElementById('btnFilterBookmarked').className = "py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-850 text-gray-400 font-medium border border-gray-800 text-center transition-all flex items-center justify-center gap-1.5";
+            
+            loadChapterNavigation();
+            renderActiveWorkspace();
+        }
+
+        // Workspace Rendering Engine
+        function renderActiveWorkspace() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const activeChapterMeta = mcqData.find(q => q.chapter === currentChapter);
+            document.getElementById('chapLabel').innerText = `Chapter ${currentChapter}`;
+            document.getElementById('chapTitle').innerText = activeChapterMeta.chapterTitle;
+            document.getElementById('chapDesc').innerText = activeChapterMeta.chapterDesc || "Clinical study guides and validated MCQ options.";
+
+            let listToRender = mcqData.filter(q => q.chapter === currentChapter);
+
+            if (currentFilter === 'bookmarked') {
+                listToRender = mcqData.filter(q => bookmarkedIds.has(q.id));
+                document.getElementById('chapLabel').innerText = "Personal Vault";
+                document.getElementById('chapTitle').innerText = "Bookmarked Questions";
+                document.getElementById('chapDesc').innerText = "Saved high-yield study templates across the 2nd half chapters.";
+            }
+
+            if (searchQuery.trim() !== '') {
+                listToRender = mcqData.filter(q => 
+                    q.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    q.explanation.toLowerCase().includes(searchQuery.toLowerCase())
+                );
+                document.getElementById('chapLabel').innerText = "Search";
+                document.getElementById('chapTitle').innerText = `Results: ${listToRender.length} Found`;
+                document.getElementById('chapDesc').innerText = `Query: "${searchQuery}"`;
+            }
+
+            const chapterTotal = listToRender.length;
+            let chapterCompleted = 0;
+            listToRender.forEach(q => {
+                if (answeredQuestions[q.id]) chapterCompleted++;
+            });
+            
+            const progressPercent = chapterTotal > 0 ? (chapterCompleted / chapterTotal) * 100 : 0;
+            document.getElementById('chapterProgressBar').style.width = `${progressPercent}%`;
+            document.getElementById('chapterProgressText').innerText = `${chapterCompleted}/${chapterTotal}`;
+
+            if (listToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-gray-950 border border-gray-800 rounded-3xl p-12 text-center text-gray-500 shadow-xl flex flex-col items-center gap-3">
+                        <i data-lucide="inbox" class="w-12 h-12 text-gray-700"></i>
+                        <p class="text-sm font-semibold text-gray-400">No matching questions found.</p>
+                        <p class="text-xs text-gray-500">Try adjusting your filters or adding active bookmarks.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            listToRender.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.id = `card_${q.id}`;
+                card.className = "bg-gray-950 border border-gray-800 rounded-2xl p-5 md:p-6 shadow-xl transition-all duration-300 relative overflow-hidden flex flex-col gap-4";
+                
+                const isBookmarked = bookmarkedIds.has(q.id);
+                const bookmarkClass = isBookmarked ? 'fill-amber-400 text-amber-400' : 'text-gray-500 hover:text-amber-400';
+                const record = answeredQuestions[q.id];
+                const hasBeenAnswered = !!record;
+
+                let highYieldSection = '';
+                if (q.highYield) {
+                    highYieldSection = `
+                        <div class="flex items-center gap-1.5 self-start text-[10px] uppercase font-extrabold tracking-wider px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-1">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> High-Yield
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-4">
+                        <div class="flex flex-col gap-1">
+                            ${highYieldSection}
+                            <h4 class="text-sm font-bold text-gray-400 font-mono">QUESTION ${index + 1} of ${chapterTotal}</h4>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button onclick="toggleBookmark('${q.id}')" class="p-2 bg-gray-900 rounded-lg hover:bg-gray-850 border border-gray-800 transition-all">
+                                <i data-lucide="star" class="w-4 h-4 ${bookmarkClass}"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <p class="text-base font-semibold text-white leading-relaxed pr-6">${q.question}</p>
+
+                    <div class="grid grid-cols-1 gap-2 mt-2" id="options_container_${q.id}">
+                        <!-- Options filled via Loop -->
+                    </div>
+
+                    <!-- Explanatory Box -->
+                    <div id="explanation_${q.id}" class="${(isStudyMode || hasBeenAnswered) ? 'block' : 'hidden'} mt-3 border-t border-gray-900 pt-4 flex flex-col gap-2">
+                        <div class="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
+                            <i data-lucide="lightbulb" class="w-4 h-4 text-emerald-400"></i> Why &amp; What To Know
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed">${q.explanation}</p>
+                    </div>
+                `;
+
+                container.appendChild(card);
+
+                // Option Buttons Injection
+                const optionsBox = document.getElementById(`options_container_${q.id}`);
+                q.options.forEach(opt => {
+                    const button = document.createElement('button');
+                    button.onclick = () => handleSelectOption(q.id, opt.key);
+                    
+                    let btnStyle = "bg-gray-900 border-gray-800 hover:bg-gray-850 text-gray-300 hover:text-white";
+                    
+                    if (isStudyMode) {
+                        if (opt.key === q.correct) {
+                            btnStyle = "bg-emerald-500/10 border-emerald-500/40 text-emerald-400 font-bold";
+                        }
+                    } else if (hasBeenAnswered) {
+                        if (opt.key === q.correct) {
+                            btnStyle = "bg-emerald-500/15 border-emerald-500/50 text-emerald-400 font-bold";
+                        } else if (record.selectedOption === opt.key) {
+                            btnStyle = "bg-red-500/10 border-red-500/30 text-red-400";
+                        }
+                    }
+
+                    button.className = `w-full text-left p-3.5 rounded-xl border text-sm transition-all flex justify-between items-center ${btnStyle}`;
+                    button.disabled = hasBeenAnswered || isStudyMode;
+                    button.innerHTML = `
+                        <span>${opt.text}</span>
+                        ${hasBeenAnswered && opt.key === q.correct ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 ml-2"></i>' : ''}
+                        ${hasBeenAnswered && record.selectedOption === opt.key && opt.key !== q.correct ? '<i data-lucide="x-circle" class="w-4 h-4 text-red-400 shrink-0 ml-2"></i>' : ''}
+                    `;
+                    optionsBox.appendChild(button);
+                });
+            });
+
+            lucide.createIcons();
+        }
+
+        function handleSelectOption(qId, selectedKey) {
+            const questionObj = mcqData.find(q => q.id === qId);
+            const isCorrect = questionObj.correct === selectedKey;
+
+            answeredQuestions[qId] = {
+                selectedOption: selectedKey,
+                isCorrect: isCorrect
+            };
+
+            localStorage.setItem('mcq_answered_2', JSON.stringify(answeredQuestions));
+
+            renderActiveWorkspace();
+            loadChapterNavigation();
+            updateGlobalStats();
+        }
+
+        function toggleBookmark(qId) {
+            if (bookmarkedIds.has(qId)) {
+                bookmarkedIds.delete(qId);
+            } else {
+                bookmarkedIds.add(qId);
+            }
+            localStorage.setItem('mcq_bookmarks_2', JSON.stringify([...bookmarkedIds]));
+            
+            updateGlobalStats();
+            renderActiveWorkspace();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('searchInput').value;
+            renderActiveWorkspace();
+        }
+
+        function toggleStudyMode() {
+            isStudyMode = !isStudyMode;
+            const toggleBtn = document.getElementById('modeToggle');
+            if (isStudyMode) {
+                toggleBtn.innerText = "Active Recall Off";
+                toggleBtn.className = "mt-0.5 text-xs font-semibold px-2.5 py-1 bg-amber-500 text-gray-950 rounded-md transition-all";
+            } else {
+                toggleBtn.innerText = "Active Recall On";
+                toggleBtn.className = "mt-0.5 text-xs font-semibold px-2.5 py-1 bg-emerald-500 text-gray-950 rounded-md transition-all";
+            }
+            renderActiveWorkspace();
+        }
+
+        function filterType(type) {
+            currentFilter = type;
+            const btnAll = document.getElementById('btnFilterAll');
+            const btnFav = document.getElementById('btnFilterBookmarked');
+
+            if (type === 'all') {
+                btnAll.className = "py-2 px-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-semibold text-center transition-all";
+                btnFav.className = "py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-850 text-gray-400 font-medium border border-gray-800 text-center transition-all flex items-center justify-center gap-1.5";
+            } else {
+                btnFav.className = "py-2 px-3 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 font-semibold text-center transition-all flex items-center justify-center gap-1.5";
+                btnAll.className = "py-2 px-3 rounded-lg bg-gray-900 hover:bg-gray-850 text-gray-400 font-medium border border-gray-800 text-center transition-all";
+            }
+
+            renderActiveWorkspace();
+        }
+
+        function updateGlobalStats() {
+            document.getElementById('bookmarkCount').innerText = bookmarkedIds.size;
+
+            const answeredList = Object.values(answeredQuestions);
+            if (answeredList.length === 0) {
+                document.getElementById('globalScore').innerText = "0%";
+                return;
+            }
+
+            const correctCount = answeredList.filter(item => item.isCorrect).length;
+            const percent = Math.round((correctCount / answeredList.length) * 100);
+            document.getElementById('globalScore').innerText = `${percent}%`;
+        }
+    </script>
+</body>
+</html>
